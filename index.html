@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Génie Baby - Artiste Musicien & Beatmaker Togolais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Navigation -->
+    <nav x-data="{ open: false, scrolled: false }" 
+         @scroll.window="scrolled = window.pageYOffset > 50"
+         :class="scrolled ? 'bg-gray-900 shadow-lg' : 'bg-transparent'"
+         class="fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="text-2xl font-bold gradient-text">Génie Baby</div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="hover:text-purple-400 transition">Accueil</a>
+                    <a href="#apropos" class="hover:text-purple-400 transition">À Propos</a>
+                    <a href="#galerie" class="hover:text-purple-400 transition">Galerie</a>
+                    <a href="#realisations" class="hover:text-purple-400 transition">Réalisations</a>
+                    <a href="#contact" class="hover:text-purple-400 transition">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="open = !open" class="md:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="open" x-transition class="md:hidden pb-4">
+                <a href="#accueil" @click="open = false" class="block py-2 hover:text-purple-400">Accueil</a>
+                <a href="#apropos" @click="open = false" class="block py-2 hover:text-purple-400">À Propos</a>
+                <a href="#galerie" @click="open = false" class="block py-2 hover:text-purple-400">Galerie</a>
+                <a href="#realisations" @click="open = false" class="block py-2 hover:text-purple-400">Réalisations</a>
+                <a href="#contact" @click="open = false" class="block py-2 hover:text-purple-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="min-h-screen gradient-bg flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-purple-500 rounded-full filter blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl animate-float" style="animation-delay: 1s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-black mb-6 animate-fade-in">
+                    Génie Baby
+                </h1>
+                <p class="text-2xl md:text-3xl mb-8 font-light">
+                    Artiste Musicien & Beatmaker Togolais
+                </p>
+                <div class="flex justify-center space-x-4 mb-12">
+                    <a href="#contact" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover-scale hover:shadow-2xl">
+                        Me Contacter
+                    </a>
+                    <a href="#realisations" class="glass-effect px-8 py-4 rounded-full font-semibold hover-scale">
+                        Mes Projets
+                    </a>
+                </div>
+                <div class="flex justify-center space-x-6 text-3xl">
+                    <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-spotify"></i></a>
+                    <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-soundcloud"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">À Propos</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold gradient-text">Mon Parcours</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Originaire du Togo, je suis Génie Baby, artiste musicien et beatmaker passionné. 
+                        Ma musique puise dans les riches traditions africaines tout en embrassant les sonorités 
+                        modernes pour créer un univers unique et authentique.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Avec plusieurs années d'expérience dans la production musicale, je crée des beats 
+                        qui captivent et inspirent. Mon objectif est de porter la musique togolaise et africaine 
+                        sur la scène internationale.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text">5+</div>
+                            <div class="text-gray-400">Années d'expérience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text">100+</div>
+                            <div class="text-gray-400">Beats produits</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text">50+</div>
+                            <div class="text-gray-400">Collaborations</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-effect p-6 rounded-2xl hover-scale">
+                        <i class="fas fa-music text-4xl text-purple-400 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Production</h4>
+                        <p class="text-gray-300">Création de beats uniques et professionnels</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl hover-scale">
+                        <i class="fas fa-microphone text-4xl text-purple-400 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Artiste</h4>
+                        <p class="text-gray-300">Performances live et compositions originales</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl hover-scale">
+                        <i class="fas fa-sliders-h text-4xl text-purple-400 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Mixing</h4>
+                        <p class="text-gray-300">Mixage et mastering professionnel</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl hover-scale">
+                        <i class="fas fa-users text-4xl text-purple-400 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Collaboration</h4>
+                        <p class="text-gray-300">Ouvert aux projets collaboratifs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galerie" class="py-20 bg-gray-900" x-data="{ 
+        activeTab: 'photos',
+        selectedMedia: null,
+        photos: [
+            { url: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800', title: 'Studio Session 1' },
+            { url: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800', title: 'Performance Live' },
+            { url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800', title: 'En Concert' },
+            { url: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800', title: 'Studio Session 2' },
+            { url: 'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=800', title: 'Enregistrement' },
+            { url: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800', title: 'Backstage' }
+        ],
+        videos: [
+            { id: 'dQw4w9WgXcQ', title: 'Dernier Single' },
+            { id: 'jNQXAC9IVRw', title: 'Making Of Studio' },
+            { id: 'kJQP7kiw5Fk', title: 'Live Performance' }
+        ]
+    }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Galerie</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto mb-8"></div>
+                
+                <!-- Tabs -->
+                <div class="inline-flex rounded-full glass-effect p-1">
+                    <button @click="activeTab = 'photos'" 
+                            :class="activeTab === 'photos' ? 'gradient-bg' : ''"
+                            class="px-8 py-3 rounded-full font-semibold transition">
+                        Photos
+                    </button>
+                    <button @click="activeTab = 'videos'" 
+                            :class="activeTab === 'videos' ? 'gradient-bg' : ''"
+                            class="px-8 py-3 rounded-full font-semibold transition">
+                        Vidéos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Photos Grid -->
+            <div x-show="activeTab === 'photos'" x-transition class="grid md:grid-cols-3 gap-6">
+                <template x-for="(photo, index) in photos" :key="index">
+                    <div @click="selectedMedia = photo" 
+                         class="relative overflow-hidden rounded-2xl cursor-pointer group hover-scale">
+                        <img :src="photo.url" :alt="photo.title" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-6">
+                            <h3 class="text-xl font-bold" x-text="photo.title"></h3>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Videos Grid -->
+            <div x-show="activeTab === 'videos'" x-transition class="grid md:grid-cols-2 gap-8">
+                <template x-for="(video, index) in videos" :key="index">
+                    <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                        <div class="video-container">
+                            <iframe :src="'https://www.youtube.com/embed/' + video.id" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold" x-text="video.title"></h3>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Modal for Photos -->
+            <div x-show="selectedMedia" 
+                 @click.away="selectedMedia = null"
+                 x-transition
+                 class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4">
+                <div class="relative max-w-4xl w-full">
+                    <button @click="selectedMedia = null" class="absolute -top-12 right-0 text-4xl">&times;</button>
+                    <img :src="selectedMedia?.url" :alt="selectedMedia?.title" class="w-full rounded-2xl">
+                    <h3 class="text-2xl font-bold mt-4 text-center" x-text="selectedMedia?.title"></h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Realisations Section -->
+    <section id="realisations" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Réalisations</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-compact-disc text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Album "Afrique Rising"</h3>
+                        <p class="text-gray-300 mb-4">Premier album studio avec 12 titres originaux fusionnant afrobeat et hip-hop moderne.</p>
+                        <span class="text-purple-400 font-semibold">2024</span>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-headphones text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Beat Pack "Togolese Vibes"</h3>
+                        <p class="text-gray-300 mb-4">Collection de 20 beats inspirés des rythmes traditionnels togolais.</p>
+                        <span class="text-purple-400 font-semibold">2023</span>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-award text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Collaboration Internationale</h3>
+                        <p class="text-gray-300 mb-4">Production pour des artistes en France, Nigeria et Ghana.</p>
+                        <span class="text-purple-400 font-semibold">2022-2024</span>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-star text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Single "Lomé Nights"</h3>
+                        <p class="text-gray-300 mb-4">Hit single qui a atteint plus de 500K streams sur les plateformes.</p>
+                        <span class="text-purple-400 font-semibold">2023</span>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-microphone-alt text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Festival Performances</h3>
+                        <p class="text-gray-300 mb-4">Performances dans plusieurs festivals majeurs en Afrique de l'Ouest.</p>
+                        <span class="text-purple-400 font-semibold">2022-2024</span>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-fire text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">EP "New Wave"</h3>
+                        <p class="text-gray-300 mb-4">EP de 6 titres explorant de nouvelles sonorités afro-trap.</p>
+                        <span class="text-purple-400 font-semibold">2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Contact</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto mb-4"></div>
+                <p class="text-gray-300 text-lg">Travaillons ensemble sur votre prochain projet</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="gradient-bg p-4 rounded-full">
+                            <i class="fas fa-map-marker-alt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Localisation</h3>
+                            <p class="text-gray-300">Lomé, Togo</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="gradient-bg p-4 rounded-full">
+                            <i class="fas fa-envelope text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Email</h3>
+                            <p class="text-gray-300">geniebaby@email.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="gradient-bg p-4 rounded-full">
+                            <i class="fas fa-phone text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Téléphone</h3>
+                            <p class="text-gray-300">+228 XX XX XX XX</p>
+                    
